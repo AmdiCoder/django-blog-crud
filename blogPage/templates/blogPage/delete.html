@@ -1,0 +1,11 @@
+<h1>Supprimer article</h1>
+
+<p>Es-tu sûr de vouloir supprimer : <b>{{ object.titre }}</b> ?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Oui supprimer</button>
+</form>
+
+<br>
+<a href="{% url 'home' %}">Annuler</a>

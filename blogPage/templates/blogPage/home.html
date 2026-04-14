@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Blog</title>
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    </head>
+
+    <body>
+        <h1>Mon Blog</h1>
+    <div class="container">
+
+        {% for article in articles %}
+
+    <div class="article">
+
+        <h2>
+{% if article.slug %}
+    <a href="{% url 'detail' article.slug %}">
+        {{ article.titre }}
+    </a>
+{% else %}
+    {{ article.titre }}
+{% endif %}
+</h2>
+        <p>{{ article.contenu|truncatewords:20 }}</p>
+
+        {% if article.image %}
+           <img src="{{ article.image.url }}">
+        {% endif %}
+        <br>
+   <div class="actions">
+        <a class= "btn-edit" href="{% url 'update' article.slug %}">Modifier</a>
+        <a class="btn-delete" href="{% url 'delete' article.slug %}">Supprimer</a>
+ </div>
+
+ </div>
+        <hr style="margin:20px 0;" >
+    {% empty %}
+     <p>Aucun article disponible</p>
+        {% endfor %}
+
+ <a class="btn-create" href="{% url 'create' %}"> + creer un article
+
+ </a>
+    </div>
+    </body>
+</html>

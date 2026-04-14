@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Détail article</title>
+</head>
+<body>
+
+<h1>{{ article.titre }}</h1>
+
+<p>{{ article.contenu }}</p>
+
+<p>Date : {{ article.date_publication }}</p>
+
+<p>Auteur : {{ article.auteur }}</p>
+
+{% if article.image %}
+    <img src="{{ article.image.url }}" width="300">
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'home' %}">← Retour</a>
+
+</body>
+</html>
